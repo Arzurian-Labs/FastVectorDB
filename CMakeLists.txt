@@ -15,11 +15,12 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     add_compile_options(
        -O3
        -march=native
-       -mavx2
-       -mfma
        -Wall
        -Wextra
     )
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
+        add_compile_options(-mavx2 -mfma)
+    endif ()
 endif ()
 
 # Public Include Directory

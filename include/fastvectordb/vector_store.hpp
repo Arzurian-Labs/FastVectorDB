@@ -42,7 +42,7 @@ namespace fastvectordb {
 #endif // FASTVECTORDB_VECTOR_STORE_HPP
 
 /*
- * Variabled used:
+ * Variables used:
  *  explicit
  *  std::size_t (due to not using the namespace std;)
  *  namespace

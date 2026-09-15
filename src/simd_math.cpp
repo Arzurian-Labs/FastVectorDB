@@ -36,12 +36,13 @@ namespace fastvectordb {
         }
 #elif defined (__ARM_NEON)
         // ARM-NEON 128-bit registers for Jetson AGX Orin which processes 4 float per loop
+        float32x4_t v_sum = vdupq_n_f32(0.f); // Updated Sep. 14th
         for (; i + 3 < size; i += 4) {
             float32x4_t v_a = vld1q_f32(a + i);
             float32x4_t v_b = vld1q_f32(b + i);
-            v_sum = vaddq_f32(v_sum, v_b);
+            v_sum = vmlaq_f32(v_sum, v_a, v_b); // Added v_a, and changed vlaq() to vmlaq.
         }
-        sum = vaddq_f32(v_sum);
+        sum = vaddvq_f32(v_sum); // Changed from vaddq_f32() to vaddvq_f32()
 #endif
 
         // Scalar loop for remaining elements
