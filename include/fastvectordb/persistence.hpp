@@ -5,6 +5,7 @@
 #include <string>
 #include <cstdint>
 #include "fastvectordb/vector_store.hpp"
+#include <memory> // Added for std::unique_ptr
 
 // Binary serialization and mmap persistence interface will be placed here.
 
@@ -22,7 +23,7 @@ struct Header {
 void save_to_file(const VectorStore &store, const std::string &filepath);
 
 // Load VectorStore from a binary file
-VectorStore load_from_file(const std::string &filepath);
+std::unique_ptr<VectorStore> load_from_file(const std::string &filepath);
 }
 
 #endif // FASTVECTORDB_PERSISTENCE_HPP

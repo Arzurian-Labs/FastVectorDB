@@ -1,10 +1,11 @@
 #ifndef FASTVECTORDB_VECTOR_STORE_HPP
 #define FASTVECTORDB_VECTOR_STORE_HPP
-#include <atomic>
+
 #include <cstddef>
 #include <vector> // If necessary for storages
 #include <cstdint> // Required for std::uint64_t to work
 #include <utility>
+#include <shared_mutex> // New addition
 
 // VectorStore class header will be implemented here.
 
@@ -33,6 +34,11 @@ public:
 	search_knn(const std::vector<float> &query, std::size_t k) const;
 
 private:
+	// Updated with current get_vector()/data() bodies, unlocked
+	const float *get_vector_unlocked(std::size_t index) const;
+	const float *data_unlocked() const;
+	// Mutex lock needed for internal modification
+	mutable std::shared_mutex mutex_;
 	std::size_t dimension_;
 	std::vector<float> data_;
 	std::vector<std::uint64_t> ids_;

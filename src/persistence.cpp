@@ -30,8 +30,8 @@ void save_to_file(const VectorStore &store, const std::string &filepath)
 		  store.size() * store.dimension() * sizeof(float));
 }
 
-// Load VectorStore from the binary file
-VectorStore load_from_file(const std::string &filepath)
+// Load VectorStore from the binary file (Updated with unique_ptr)
+std::unique_ptr<VectorStore> load_from_file(const std::string &filepath)
 {
 	std::ifstream in(filepath, std::ios::binary);
 	if (!in.is_open()) {
@@ -48,7 +48,8 @@ VectorStore load_from_file(const std::string &filepath)
 		throw std::runtime_error("Invalid file format signature in: " +
 					 filepath);
 	}
-	VectorStore store(header.dimension, header.vector_count);
+	auto store = std::make_unique<VectorStore>(header.dimension,
+						   header.vector_count);
 
 	// Read IDs array and float data buffer
 	std::vector<std::uint64_t> ids(header.vector_count);
@@ -64,7 +65,7 @@ VectorStore load_from_file(const std::string &filepath)
 		std::vector<float> vec(data.begin() + i * header.dimension,
 				       data.begin() +
 					       (i + 1) * header.dimension);
-		store.insert(ids[i], vec);
+		store->insert(ids[i], vec); // Updated with a pointer to insert
 	}
 	return store;
 }

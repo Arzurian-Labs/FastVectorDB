@@ -47,10 +47,11 @@ int main()
 	fastvectordb::save_to_file(store, db_file);
 	std::cout << "Saved VectorStore to file: " << db_file << std::endl;
 
-	fastvectordb::VectorStore loaded_store =
-		fastvectordb::load_from_file(db_file);
+	// Updated with the auto function for loaded_store
+	auto loaded_store = fastvectordb::load_from_file(db_file);
 	std::cout << "Loaded VectorStore from file. Vector Count: "
-		  << loaded_store.size() << std::endl;
+		  << loaded_store->size()
+		  << std::endl; // Added pointer to size()
 
 	// 4. C-ABI FFI Gateway
 	std::cout << "\nTesting C-ABI Gateway:" << std::endl;
